@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Setting up a project:
 
-## Getting Started
+### Setup project:
 
-First, run the development server:
+1. Clone github repo - https://github.com/matanlevi201/micro-saas-template
+2. Create a new application at clerk - [https://clerk.com/](https://clerk.com/)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Setup clerk:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Create a new application at clerk - [https://clerk.com/](https://clerk.com/)
+2. Obtain:
+   1. NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+   2. CLERK_SECRET_KEY
+3. Replace new application token’s with current ones at env.local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Setup convex:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a new project at convex - https://www.convex.dev/
+2. On project’s settings → URL & Deploy Key obtain
+   1. **Deployment URL =** NEXT_PUBLIC_CONVEX_URL
+   2. CONVEX_DEPLOYMENT - example:
+      1. **Deployment URL =** zealous-cardinal-140.convex.cloud
+      2. Then - CONVEX_DEPLOYMENT = zealous-cardinal-140
+3. Replace NEXT_PUBLIC_CONVEX_URL with the **Deployment URL** at env.local
+4. Replace CONVEX_DEPLOYMENT with current one at env.local
 
-## Learn More
+### Setup convex & clerk:
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a JWT template called ‘convex’ at clerk
+2. Copy the **Issuer** URL
+3. Go to convex at the project’s settings → URL & Deploy Key - **Environment Variables**
+4. Create a new variable called: “CLERK_FRONTEND_API_URL”
+5. Set the value of this variable to the **Issuer** obtained from the clerk JWT template
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Run:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. run npm install
+2. run npx convex dev
+3. All set! 😉
